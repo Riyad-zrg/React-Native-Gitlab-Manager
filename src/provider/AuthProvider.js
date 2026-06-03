@@ -5,11 +5,9 @@ import { getAccessToken } from "../services/authentication";
 const AuthContext = createContext(null);
 
 export default function AuthProvider({ children, config, discovery }) {
+  console.log("teeest", config, discovery);
   const [accessToken, setAccessToken] = useState(null);
-  const [request, response, promptAsync] = useAuthRequest({
-    config,
-    discovery,
-  });
+  const [request, response, promptAsync] = useAuthRequest(config, discovery);
 
   const login = () => promptAsync();
   const logout = () => setAccessToken(null);
