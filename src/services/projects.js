@@ -1,0 +1,61 @@
+export async function getProject() {
+  const url = "https://iut-info.univ-reims.fr/gitlab/api/v4/projects";
+  try {
+    const response = await fetch(url, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        "PRIVATE-TOKEN": process.env.CLIENTID,
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`Statut de réponse : ${reponse.status}`);
+    }
+
+    const resultat = await response.json();
+    return response;
+  } catch (err) {
+    console.error(err.message);
+  }
+}
+
+export async function getProjectDetails({ id }) {
+  const url = `https://iut-info.univ-reims.fr/gitlab/api/v4/projects/${id}`;
+  try {
+    const response = await fetch(url, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        "PRIVATE-TOKEN": process.env.CLIENTID,
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`Statut de réponse : ${reponse.status}`);
+    }
+
+    const resultat = await response.json();
+    return response;
+  } catch (err) {
+    console.error(err.message);
+  }
+}
+
+export async function getUser() {
+  const url = `https://iut-info.univ-reims.fr/gitlab/api/v4/user`;
+  try {
+    const response = await fetch(url, {
+      method: "GET",
+    });
+
+    if (!response.ok) {
+      throw new Error(`Statut de réponse : ${reponse.status}`);
+    }
+
+    const resultat = await response.json();
+    return response;
+  } catch (err) {
+    console.error(err.message);
+  }
+}
