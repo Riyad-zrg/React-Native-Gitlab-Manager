@@ -1,6 +1,5 @@
 import { useAuthRequest } from "expo-auth-session";
 import { createContext, useContext, useEffect, useState } from "react";
-import { Button } from "react-native";
 import { getAccessToken } from "../services/authentication";
 
 const AuthContext = createContext(null);
@@ -25,15 +24,9 @@ export default function AuthProvider({ children, config, discovery }) {
   }, [response]);
 
   return (
-    <AuthContext value={[login, logout, isAuthenticated]}>
-      <Button
-        disabled={!request}
-        title="Login"
-        onPress={() => {
-          promptAsync();
-        }}
-      />
-    </AuthContext>
+    <AuthContext.Provider value={{ login, logout, isAuthenticated }}>
+      {children}
+    </AuthContext.Provider>
   );
 }
 
