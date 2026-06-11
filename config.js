@@ -1,5 +1,5 @@
 export const config = {
-  clientId: process.env.CLIENTID,
+  clientId: process.env.EXPO_PUBLIC_CLIENT_ID,
   scopes: ["api"],
   redirectUri: "gitlabmanager://",
   usePKCE: true,

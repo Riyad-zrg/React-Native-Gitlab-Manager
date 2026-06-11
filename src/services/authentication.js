@@ -1,7 +1,7 @@
 export async function getAccessToken({ authCode, verifCode }) {
-  const parameters = `client_id=${process.env.CLIENTID}&code=${authCode}&grant_type=authorization_code&redirect_uri=REDIRECT_URI&code_verifier=${verifCode}`;
+  const parameters = `client_id=${process.env.EXPO_PUBLIC_CLIENT_ID}&code=${authCode}&grant_type=authorization_code&redirect_uri=REDIRECT_URI&code_verifier=${verifCode}`;
 
-  const url = "https://gitlab.example.com/oauth/token";
+  const url = "https://iut-info.univ-reims.fr/gitlab/oauth/token";
   try {
     const response = await fetch(url, {
       method: "POST",
@@ -19,9 +19,9 @@ export async function getAccessTokenFromRefreshToken({
   refreshToken,
   redirectUri,
 }) {
-  const parameters = `'client_id=${process.env.CLIENTID}&refresh_token=${refreshToken}&grant_type=refresh_token&redirect_uri=${redirectUri}'`;
+  const parameters = `'client_id=${process.env.EXPO_PUBLIC_CLIENT_ID}&refresh_token=${refreshToken}&grant_type=refresh_token&redirect_uri=${redirectUri}'`;
 
-  const url = "https://gitlab.example.com/oauth/token";
+  const url = "https://iut-info.univ-reims.fr/gitlab/oauth/token";
   try {
     const response = await fetch(url, {
       method: "POST",

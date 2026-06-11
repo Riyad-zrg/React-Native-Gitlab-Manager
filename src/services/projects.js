@@ -5,7 +5,7 @@ export async function getProject() {
       method: "GET",
       headers: {
         Accept: "application/json",
-        "PRIVATE-TOKEN": process.env.CLIENTID,
+        "PRIVATE-TOKEN": process.env.EXPO_PUBLIC_CLIENT_ID,
       },
     });
 
@@ -27,7 +27,7 @@ export async function getProjectDetails({ id }) {
       method: "GET",
       headers: {
         Accept: "application/json",
-        "PRIVATE-TOKEN": process.env.CLIENTID,
+        "PRIVATE-TOKEN": process.env.EXPO_PUBLIC_CLIENT_ID,
       },
     });
 
