@@ -1,15 +1,23 @@
 export async function getAccessToken({ authCode, verifCode }) {
-  const parameters = `client_id=${process.env.EXPO_PUBLIC_CLIENT_ID}&code=${authCode}&grant_type=authorization_code&redirect_uri=REDIRECT_URI&code_verifier=${verifCode}`;
-
   const url = "https://iut-info.univ-reims.fr/gitlab/oauth/token";
   try {
     const response = await fetch(url, {
       method: "POST",
-      body: parameters,
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: new URLSearchParams({
+        client_id: process.env.EXPO_PUBLIC_CLIENT_ID,
+        code: authCode,
+        grant_type: "authorization_code",
+        redirect_uri: "gitlabmanager://",
+        code_verifier: verifCode,
+      }),
     });
 
     const result = await response.json();
-    console.log(result);
+    console.log(result, "aaaaaaaaaaaaaaaaaaa");
+    return result;
   } catch (error) {
     console.error(error.message);
   }
