@@ -10,7 +10,7 @@ export async function getProject() {
     });
 
     if (!response.ok) {
-      throw new Error(`Statut de réponse : ${reponse.status}`);
+      throw new Error(`Statut de réponse : ${response.status}`);
     }
 
     const resultat = await response.json();
@@ -32,7 +32,7 @@ export async function getProjectDetails({ id }) {
     });
 
     if (!response.ok) {
-      throw new Error(`Statut de réponse : ${reponse.status}`);
+      throw new Error(`Statut de réponse : ${response.status}`);
     }
 
     const resultat = await response.json();
@@ -50,7 +50,7 @@ export async function getUser() {
     });
 
     if (!response.ok) {
-      throw new Error(`Statut de réponse : ${reponse.status}`);
+      throw new Error(`Statut de réponse : ${response.status}`);
     }
 
     const resultat = await response.json();

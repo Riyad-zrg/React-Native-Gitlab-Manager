@@ -1,3 +1,4 @@
+import { Redirect } from "expo-router";
 import { StyleSheet } from "react-native";
 import Login from "../src/component/Login";
 import { useAuth } from "../src/provider/AuthProvider";

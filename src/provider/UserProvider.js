@@ -7,15 +7,16 @@ const UserContext = createContext(null);
 export default function UserProvider({ children }) {
   const [user, setUser] = useState(null);
   const [isAuthenticated, setIsAuthenticated] = useState(null);
+  const authContext = useAuth();
   useEffect(async () => {
     const user = await getUser();
     setUser(user);
-    setIsAuthenticated(useAuth.isAuthenticated());
+    setIsAuthenticated(authContext.isAuthenticated);
   }, []);
   return (
-    <UserProvider.Provider value={{ user, isAuthenticated }}>
+    <UserContext.Provider value={{ user, isAuthenticated }}>
       {children}
-    </UserProvider.Provider>
+    </UserContext.Provider>
   );
 }
 
