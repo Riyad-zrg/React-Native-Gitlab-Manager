@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { useAuth } from "../../src/provider/AuthProvider";
 import { useUser } from "../../src/provider/UserProvider";
 import { getProjects } from "../../src/services/projects";
@@ -12,17 +13,18 @@ export default function projects() {
   useEffect(() => {
     const fetchProjects = async () => {
       const projects = await getProjects(authContext.accessToken);
-      console.log(projects);
       setProjects(projects);
     };
     fetchProjects();
   }, []);
 
-  if (!user) {
+  if (!projects || !user) {
     return (
-      <View>
-        <Text>Aucun utilisateur trouvé !</Text>
-      </View>
+      <SafeAreaProvider>
+        <SafeAreaView style={[styles.container, styles.horizontal]}>
+          <ActivityIndicator size={"large"} />
+        </SafeAreaView>
+      </SafeAreaProvider>
     );
   }
 
@@ -32,3 +34,15 @@ export default function projects() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "center",
+  },
+  horizontal: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+    padding: 10,
+  },
+});
