@@ -15,7 +15,7 @@ export default function UserProvider({ children }) {
       setIsAuthenticated(authContext.isAuthenticated);
     }
     fetchUser();
-  }, []);
+  }, [authContext.isAuthenticated]);
   return (
     <UserContext.Provider value={{ user, isAuthenticated }}>
       {children}

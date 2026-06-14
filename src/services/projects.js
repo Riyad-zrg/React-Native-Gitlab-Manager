@@ -58,7 +58,7 @@ export async function getUser(accessToken) {
     }
 
     const resultat = await response.json();
-    return response;
+    return resultat;
   } catch (err) {
     console.error(err.message);
   }
