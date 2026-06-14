@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import Title from "../../src/component/Title";
 import { useAuth } from "../../src/provider/AuthProvider";
 import { useUser } from "../../src/provider/UserProvider";
