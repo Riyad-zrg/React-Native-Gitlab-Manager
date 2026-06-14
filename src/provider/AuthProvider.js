@@ -15,8 +15,13 @@ export default function AuthProvider({ children, config, discovery }) {
   useEffect(() => {
     if (response?.type === "success") {
       const { code } = response.params;
-      const accessToken = getAccessToken(code, request.codeVerifier);
-      setAccessToken(accessToken);
+      const retrieveAccessToken = async () => {
+        return await getAccessToken({
+          authCode: code,
+          verifCode: request.codeVerifier,
+        });
+      };
+      setAccessToken(retrieveAccessToken());
     }
   }, [response]);
 

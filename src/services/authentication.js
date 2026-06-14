@@ -14,9 +14,8 @@ export async function getAccessToken({ authCode, verifCode }) {
         code_verifier: verifCode,
       }),
     });
-
     const result = await response.json();
-    console.log(result, "aaaaaaaaaaaaaaaaaaa");
+
     return result;
   } catch (error) {
     console.error(error.message);
