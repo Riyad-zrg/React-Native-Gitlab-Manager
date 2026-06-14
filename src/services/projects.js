@@ -1,11 +1,11 @@
-export async function getProject() {
+export async function getProjects(accessToken) {
   const url = "https://iut-info.univ-reims.fr/gitlab/api/v4/projects";
+  const bearer = "Bearer " + accessToken;
   try {
     const response = await fetch(url, {
       method: "GET",
       headers: {
-        Accept: "application/json",
-        "PRIVATE-TOKEN": process.env.EXPO_PUBLIC_CLIENT_ID,
+        Authorization: bearer,
       },
     });
 
@@ -14,13 +14,13 @@ export async function getProject() {
     }
 
     const resultat = await response.json();
-    return response;
+    return resultat;
   } catch (err) {
     console.error(err.message);
   }
 }
 
-export async function getProjectDetails({ id }) {
+export async function getProjectDetails(accessToken, id) {
   const url = `https://iut-info.univ-reims.fr/gitlab/api/v4/projects/${id}`;
   try {
     const response = await fetch(url, {
