@@ -42,11 +42,15 @@ export async function getProjectDetails({ id }) {
   }
 }
 
-export async function getUser() {
+export async function getUser(accessToken) {
   const url = `https://iut-info.univ-reims.fr/gitlab/api/v4/user`;
+  const bearer = "Bearer " + accessToken;
   try {
     const response = await fetch(url, {
       method: "GET",
+      headers: {
+        Authorization: bearer,
+      },
     });
 
     if (!response.ok) {

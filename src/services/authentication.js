@@ -16,7 +16,7 @@ export async function getAccessToken({ authCode, verifCode }) {
     });
     const result = await response.json();
 
-    return result;
+    return result.access_token;
   } catch (error) {
     console.error(error.message);
   }
@@ -36,7 +36,6 @@ export async function getAccessTokenFromRefreshToken({
     });
 
     const result = await response.json();
-    console.log(result);
   } catch (error) {
     console.error(error.message);
   }

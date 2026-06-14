@@ -10,12 +10,11 @@ export default function UserProvider({ children }) {
   const authContext = useAuth();
   useEffect(() => {
     async function fetchUser() {
-      const user = await getUser();
+      const user = await getUser(authContext.accessToken);
+      setUser(user);
+      setIsAuthenticated(authContext.isAuthenticated);
     }
     fetchUser();
-
-    setUser(user);
-    setIsAuthenticated(authContext.isAuthenticated);
   }, []);
   return (
     <UserContext.Provider value={{ user, isAuthenticated }}>

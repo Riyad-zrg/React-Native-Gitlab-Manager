@@ -15,18 +15,21 @@ export default function AuthProvider({ children, config, discovery }) {
   useEffect(() => {
     if (response?.type === "success") {
       const { code } = response.params;
-      const retrieveAccessToken = async () => {
-        return await getAccessToken({
+      const fetchAccessToken = async () => {
+        const accessToken = await getAccessToken({
           authCode: code,
           verifCode: request.codeVerifier,
         });
+        setAccessToken(accessToken);
       };
-      setAccessToken(retrieveAccessToken());
+      fetchAccessToken();
     }
   }, [response]);
 
   return (
-    <AuthContext.Provider value={{ login, logout, isAuthenticated }}>
+    <AuthContext.Provider
+      value={{ login, logout, isAuthenticated, accessToken }}
+    >
       {children}
     </AuthContext.Provider>
   );
