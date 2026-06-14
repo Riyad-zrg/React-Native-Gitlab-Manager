@@ -19,7 +19,6 @@ export default function Title() {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
@@ -27,7 +26,7 @@ const styles = StyleSheet.create({
     backgroundColor: "orange",
   },
   text: {
-    color: "white",
+    color: "#ffffff",
     fontWeight: 600,
   },
 });
