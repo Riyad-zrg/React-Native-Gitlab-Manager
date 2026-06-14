@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
-import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { StyleSheet, View } from "react-native";
+import Title from "../../src/component/Title";
 import { useAuth } from "../../src/provider/AuthProvider";
 import { useUser } from "../../src/provider/UserProvider";
 import { getProjects } from "../../src/services/projects";
@@ -30,7 +30,7 @@ export default function projects() {
 
   return (
     <View>
-      <Text>Bonjour {user.username} !</Text>
+      <Title></Title>
     </View>
   );
 }
