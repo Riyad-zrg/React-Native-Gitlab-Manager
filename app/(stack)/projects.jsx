@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import ProjectsList from "../../src/component/ProjectsList";
 import Title from "../../src/component/Title";
 import { useAuth } from "../../src/provider/AuthProvider";
 import { useUser } from "../../src/provider/UserProvider";
@@ -22,7 +23,9 @@ export default function projects() {
   if (!projects || !user) {
     return (
       <SafeAreaProvider>
-        <SafeAreaView style={[styles.container, styles.horizontal]}>
+        <SafeAreaView
+          style={[LoadingStyles.container, LoadingStyles.horizontal]}
+        >
           <ActivityIndicator size={"large"} />
         </SafeAreaView>
       </SafeAreaProvider>
@@ -32,11 +35,12 @@ export default function projects() {
   return (
     <View>
       <Title></Title>
+      <ProjectsList projects={projects} />
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const LoadingStyles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: "center",
@@ -45,5 +49,12 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-around",
     padding: 10,
+  },
+});
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "center",
   },
 });
