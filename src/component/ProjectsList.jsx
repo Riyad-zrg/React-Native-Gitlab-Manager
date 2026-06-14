@@ -8,21 +8,18 @@ export default function ProjectsList({ projects }) {
   const [projectsPerPage, setProjectsPerPage] = useState(5);
   const numberOfPages = projects.length / projectsPerPage;
 
-  const onRightButtonPress = () => {
-    setCurrentPage(currentPage + 1);
-  };
-  const onLeftButtonPress = () => {
-    setCurrentPage(currentPage - 1);
-  };
-
   return (
     <SafeAreaView style={styles.container}>
       <Pagination
         style={styles.pagination}
         currentPage={currentPage}
         numberOfPages={numberOfPages}
-        onRightButtonPress={onRightButtonPress}
-        onLeftButtonPress={onLeftButtonPress}
+        onRightButtonPress={() =>
+          setCurrentPage((currentPage) => currentPage + 1)
+        }
+        onLeftButtonPress={() =>
+          setCurrentPage((currentPage) => currentPage - 1)
+        }
       />
       <ScrollView style={styles.scrollView}>
         {projects.map((project, id) => (
