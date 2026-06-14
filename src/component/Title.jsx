@@ -1,10 +1,11 @@
-import { Button, StyleSheet, Text, View } from "react-native";
+import { Button, StyleSheet, Text } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { useAuth } from "../provider/AuthProvider";
 
 export default function Title() {
   const authContext = useAuth();
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <Text style={styles.text}>Gestionnaire de projets GitLab</Text>
       <Button
         style={styles.button}
@@ -12,7 +13,7 @@ export default function Title() {
         onPress={authContext.logout}
         color={"red"}
       />
-    </View>
+    </SafeAreaView>
   );
 }
 
