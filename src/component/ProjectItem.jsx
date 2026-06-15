@@ -17,7 +17,8 @@ export default function ProjectItem({ project }) {
 const styles = StyleSheet.create({
   container: {
     display: "flex",
-    justifyContent: "space-evenly",
+    flexDirection: "row",
+    justifyContent: "space-between",
     backgroundColor: "#ffd99d",
     paddingVertical: 50,
     paddingHorizontal: 10,
