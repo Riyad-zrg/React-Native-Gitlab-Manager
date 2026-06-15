@@ -8,7 +8,7 @@ export default function Pagination({
   return (
     <View style={styles.container}>
       <Button style={styles.button} title="<" onPress={onLeftButtonPress} />
-      <Text>{currentPage}</Text>
+      <Text>{currentPage + 1}</Text>
       <Button style={styles.button} title=">" onPress={onRightButtonPress} />
     </View>
   );

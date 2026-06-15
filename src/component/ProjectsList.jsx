@@ -4,12 +4,12 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import Pagination from "./Pagination";
 import ProjectItem from "./ProjectItem";
 export default function ProjectsList({ projects }) {
-  const [currentPage, setCurrentPage] = useState(1);
-  const [projectsPerPage, setProjectsPerPage] = useState(5);
+  const [currentPage, setCurrentPage] = useState(0);
+  const projectsPerPage = 5;
   const numberOfPages = projects.length / projectsPerPage;
   const projectsSliced = projects.slice(
-    (currentPage - 1) * 5 + 1,
-    currentPage + projectsPerPage * currentPage,
+    currentPage * projectsPerPage,
+    Math.min(projects.length, (currentPage + 1) * projectsPerPage + 1),
   );
 
   return (
@@ -19,12 +19,12 @@ export default function ProjectsList({ projects }) {
         currentPage={currentPage}
         numberOfPages={numberOfPages}
         onRightButtonPress={() => {
-          if (currentPage < numberOfPages) {
+          if (currentPage < numberOfPages - 1) {
             setCurrentPage((currentPage) => currentPage + 1);
           }
         }}
         onLeftButtonPress={() => {
-          if (currentPage > 1) {
+          if (currentPage > 0) {
             setCurrentPage((currentPage) => currentPage - 1);
           }
         }}
@@ -40,8 +40,8 @@ export default function ProjectsList({ projects }) {
 
 const styles = StyleSheet.create({
   container: {
-    display: "flex",
     gap: "10",
+    justifyContent: "space-evenly",
   },
   pagination: {
     paddingTop: 10,
