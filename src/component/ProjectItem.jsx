@@ -1,8 +1,15 @@
-import { StyleSheet, Text, View } from "react-native";
+import { useRouter } from "expo-router";
+import { Button, StyleSheet, Text, View } from "react-native";
 export default function ProjectItem({ project }) {
+  const router = useRouter();
+
+  const onPress = () => {
+    router.replace(`detail/${project.id}`);
+  };
   return (
     <View style={styles.container}>
       <Text style={styles.text}>{project.name}</Text>
+      <Button title="Details" onPress={onPress}></Button>
     </View>
   );
 }
@@ -10,7 +17,7 @@ export default function ProjectItem({ project }) {
 const styles = StyleSheet.create({
   container: {
     display: "flex",
-    justifyContent: "center",
+    justifyContent: "space-evenly",
     backgroundColor: "#ffd99d",
     paddingVertical: 50,
     paddingHorizontal: 10,
