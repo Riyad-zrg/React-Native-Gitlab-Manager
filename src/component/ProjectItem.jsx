@@ -1,6 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
 export default function ProjectItem({ project }) {
-  console.log(project.name);
   return (
     <View style={styles.container}>
       <Text style={styles.text}>{project.name}</Text>
