@@ -7,6 +7,10 @@ export default function ProjectsList({ projects }) {
   const [currentPage, setCurrentPage] = useState(1);
   const [projectsPerPage, setProjectsPerPage] = useState(5);
   const numberOfPages = projects.length / projectsPerPage;
+  const projectsSliced = projects.slice(
+    (currentPage - 1) * 5 + 1,
+    currentPage + projectsPerPage * currentPage,
+  );
 
   return (
     <SafeAreaView style={styles.container}>
@@ -14,15 +18,19 @@ export default function ProjectsList({ projects }) {
         style={styles.pagination}
         currentPage={currentPage}
         numberOfPages={numberOfPages}
-        onRightButtonPress={() =>
-          setCurrentPage((currentPage) => currentPage + 1)
-        }
-        onLeftButtonPress={() =>
-          setCurrentPage((currentPage) => currentPage - 1)
-        }
+        onRightButtonPress={() => {
+          if (currentPage < numberOfPages) {
+            setCurrentPage((currentPage) => currentPage + 1);
+          }
+        }}
+        onLeftButtonPress={() => {
+          if (currentPage > 1) {
+            setCurrentPage((currentPage) => currentPage - 1);
+          }
+        }}
       />
       <ScrollView style={styles.scrollView}>
-        {projects.map((project, id) => (
+        {projectsSliced.map((project, id) => (
           <ProjectItem key={id} project={project} />
         ))}
       </ScrollView>
